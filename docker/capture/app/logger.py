@@ -19,3 +19,7 @@ def configure(log_file, max_bytes, backup_count):
     except PermissionError:
         print(f'Cannot open log file ({log_file}). Logging is disabled.')
 
+    # Silence noisy ONVIF/SOAP libraries
+    for name in ('zeep', 'urllib3', 'onvif'):
+        logging.getLogger(name).setLevel(logging.WARNING)
+
